@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology Spl. Theory+Pract @python712 </title>
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/videojs-quality-selector@1.1.4/dist/videojs-quality-selector.min.js"></script>
+    <style>
+        .video-controls-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 20px;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .video-quality-select {
+            margin-left: 0;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            padding: 3px 7px;
+            font-size: 13px;
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+        .video-speed-select {
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            padding: 3px 7px;
+            font-size: 13px;
+            background: var(--card-bg);
+            color: var(--primary-color);
+        }
+        .video-duration {
+            font-size: 13px;
+            color: var(--primary-color);
+            font-weight: 500;
+            opacity: 0.7;
+            min-width: 80px;
+            text-align: right;
+        }
+        #pdf-modal {
+            display:none;
+            position:fixed;
+            left:0; top:0; width:100%; height:100%;
+            background:rgba(0,0,0,0.7);
+            z-index:9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #pdf-modal-content {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px #0004;
+            max-width: 95vw;
+            width: 90vw;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            margin: auto;
+            position: relative;
+            top: 5vh;
+        }
+        #pdf-frame {
+            flex:1;
+            width:100%;
+            border:none;
+        }
+        #pdf-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 15px 8px 15px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        #pdf-modal-header .close-btn {
+            color: #f00;
+            font-size: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        #pdf-modal-header .download-btn {
+            background: #3b82f6;
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 15px;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --primary-color: #3b82f6;
+            --primary-dark: #2563eb;
+            --accent-color: #8b5cf6;
+            --hover-color: #f1f5f9;
+            --header-bg: #ffffff;
+            --success-color: #10b981;
+            --info-color: #60a5fa;
+            --warning-color: #f59e0b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .dark-mode {
+            --bg-color: #0f172a;
+            --text-color: #e2e8f0;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+            --primary-color: #60a5fa;
+            --primary-dark: #3b82f6;
+            --accent-color: #a78bfa;
+            --hover-color: #334155;
+            --header-bg: #1e293b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 100%;
+            padding: 15px;
+        }
+        .header {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            gap: 10px;
+        }
+        .channel-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--text-color);
+            padding: 5px;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--hover-color);
+            margin-left: auto;
+        }
+        .title-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .title-box h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0;
+        }
+        .player-section {
+            width: 100%;
+            margin-bottom: 15px;
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        .video-title {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-color);
+            font-size: 14px;
+        }
+        .video-js {
+            width: 100% !important;
+            height: 250px !important;
+            border-radius: 6px;
+        }
+        #youtube-iframe {
+            border-radius: 6px;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            background: var(--card-bg);
+            color: var(--text-color);
+            box-shadow: var(--shadow);
+        }
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .tabs-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        .tab-btn {
+            padding: 10px 15px;
+            font-size: 14px;
+            border-radius: 6px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            outline: none;
+            flex: 1;
+            text-align: center;
+            max-width: 120px;
+            box-shadow: var(--shadow);
+        }
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+        .tab-content {
+            display: none;
+            margin-bottom: 20px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .list-box {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .list-item {
+            display: block;
+            background: var(--card-bg);
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 13px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid var(--primary-color);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+        .list-item:hover {
+            background: var(--hover-color);
+            transform: translateX(5px);
+        }
+        .no-items {
+            color: #999;
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 10px; }
+            .header { flex-direction: row; gap: 10px; text-align: center; }
+            .tab-btn { padding: 8px 12px; font-size: 12px; max-width: 100px; }
+            .video-js { height: 200px !important; }
+            #youtube-iframe { height: 200px; }
+            .list-item { font-size: 12px; padding: 8px 10px; }
+            #pdf-modal-content { width: 99vw; height: 80vh; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Title Box sabse upar -->
+        <div class="title-box">
+            <h1>Biology Spl. Theory+Pract @python712 </h1>
+        </div>
+        <!-- Player Section sabse upar -->
+        <div class="player-section">
+            <div class="video-title" id="video-title">Select a video to play</div>
+            <video id="main-video-player" class="video-js vjs-default-skin" controls preload="auto"></video>
+            <div class="video-controls-bar">
+                <select id="video-quality" class="video-quality-select" style="display:none;">
+                    <option value="">Auto</option>
+                </select>
+                <select id="video-speed" class="video-speed-select">
+                    <option value="0.25">0.25x</option>
+                    <option value="0.5">0.5x</option>
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                    <option value="1.75">1.75x</option>
+                    <option value="2">2x</option>
+                </select>
+                <div class="video-duration" id="video-duration" style="display:none;">00:00 / 00:00</div>
+            </div>
+            <div id="youtube-player" style="display:none;width:100%;margin-top:10px;">
+                <iframe id="youtube-iframe" width="100%" height="250" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+        <!-- Header just below player, theme toggle right -->
+        <div class="header" style="margin-bottom:15px; margin-top:10px;">
+            <a class="channel-link" href="https://t.me/+8-tgEDjoVUNiZjJl" target="_blank">🛑 CLICK HERE & JOIN OUR GROUP </a>
+            <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+        </div>
+        <!-- PDF Modal (hidden by default) -->
+        <div id="pdf-modal">
+            <div id="pdf-modal-content">
+                <div id="pdf-modal-header">
+                    <span id="pdf-modal-title" style="font-weight:600;color:#3b82f6;">PDF</span>
+                    <div>
+                        <a id="download-pdf-btn" href="#" class="download-btn" download target="_blank">Download PDF</a>
+                        <button class="close-btn" onclick="closePDF()">&times;</button>
+                    </div>
+                </div>
+                <iframe id="pdf-frame"></iframe>
+            </div>
+        </div>
+        <!-- Search Bar aur tabs yahin se niche waise hi rakhna hai -->
+        <input type="text" class="search-bar" placeholder="Search for videos, PDFs, or other resources..." onkeyup="filterItems()">
+        <div class="tabs-row">
+            <button class="tab-btn active" onclick="showTab('videos')">Videos (186)</button>
+            <button class="tab-btn" onclick="showTab('pdfs')">PDFs (26)</button>
+            <button class="tab-btn" onclick="showTab('others')">Others (0)</button>
+        </div>
+        <div id="videos-tab" class="tab-content active">
+            <div class="list-box">
+                <a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=_UpHHuW5lDc', '[Biology] Biology Spl. (Theory+Pract.) | New LIve Batch Introduction | By Kajal Mam - https');return false;">[Biology] Biology Spl. (Theory+Pract.) | New LIve Batch Introduction | By Kajal Mam - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6360562851112/6360562851112.m3u8', '[Biology] Class-01 | Introduction | Kajal Ma\'am - https');return false;">[Biology] Class-01 | Introduction | Kajal Ma\'am - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6341897359112/6341897359112.m3u8', '[Biology] Class-02 | Introduction - https');return false;">[Biology] Class-02 | Introduction - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6341975925112/6341975925112.m3u8', '[Biology] Class-03 | introduction - https');return false;">[Biology] Class-03 | introduction - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6342070775112/6342070775112.m3u8', '[Biology] Class-04 | Introduction - https');return false;">[Biology] Class-04 | Introduction - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6360751593112/6360751593112.m3u8', '[Biology] Class-05 | Digestive System - https');return false;">[Biology] Class-05 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6360807739112/6360807739112.m3u8', '[Biology] Class-06 | Digestive System - https');return false;">[Biology] Class-06 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6360890155112/6360890155112.m3u8', '[Biology] Class-07 | Digestive System - https');return false;">[Biology] Class-07 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=9rF82npAIpo', '[Biology] Class-08 | Digestive System - https');return false;">[Biology] Class-08 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361137841112/6361137841112.m3u8', '[Biology] Class-09 | Digestive System - https');return false;">[Biology] Class-09 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361191884112/6361191884112.m3u8', '[Biology] Class-10 | Digestive System - https');return false;">[Biology] Class-10 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361267829112/6361267829112.m3u8', '[Biology] Class-11 | Digestive System - https');return false;">[Biology] Class-11 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=fkzuutt0kiA', '[Biology] Class-12 | Animal Kingdom - https');return false;">[Biology] Class-12 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361447712112/6361447712112.m3u8', '[Biology] Class-13 | Animal Kingdom - https');return false;">[Biology] Class-13 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=_-4d1-0MDZg', '[Biology] Class-14 | Animal Kingdom - https');return false;">[Biology] Class-14 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=89yWeuircG0', '[Biology] Class-15 | Animal Kingdom - https');return false;">[Biology] Class-15 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361659058112/6361659058112.m3u8', '[Biology] Class-16 | Animal Kingdom - https');return false;">[Biology] Class-16 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361744279112/6361744279112.m3u8', '[Biology] Class-17 | Animal Kingdom - https');return false;">[Biology] Class-17 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=0Hp9XUoZuP8', '[Biology] Class-18 | Animal Kingdom - https');return false;">[Biology] Class-18 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361960808112/6361960808112.m3u8', '[Biology] Class-19 | Bio | Skeletal System - https');return false;">[Biology] Class-19 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362024277112/6362024277112.m3u8', '[Biology] Class-20 | Bio | Skeletal System - https');return false;">[Biology] Class-20 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362063872112/6362063872112.m3u8', '[Biology] Class-21 | Bio | Skeletal System - https');return false;">[Biology] Class-21 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362114011112/6362114011112.m3u8', '[Biology] Class-22 | Bio | Skeletal System - https');return false;">[Biology] Class-22 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351034763112/6351034763112.m3u8', '[Biology] Class-23 | Bio | Joints - https');return false;">[Biology] Class-23 | Bio | Joints - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362211443112/6362211443112.m3u8', '[Biology] Class-24 | Bio | Circulatory System - https');return false;">[Biology] Class-24 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362347522112/6362347522112.m3u8', '[Biology] Class-25 | Bio | Circulatory System - https');return false;">[Biology] Class-25 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362393686112/6362393686112.m3u8', '[Biology] Class-26 | Bio | Circulatory System - https');return false;">[Biology] Class-26 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362442729112/6362442729112.m3u8', '[Biology] Class-27 | Bio | Circulatory System - https');return false;">[Biology] Class-27 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362499061112/6362499061112.m3u8', '[Biology] Class-28 | Bio | Circulatory System - https');return false;">[Biology] Class-28 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=uyxo4JJehZY', '[Biology] Class-29 | Bio | Circulatory System - https');return false;">[Biology] Class-29 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362716860112/6362716860112.m3u8', '[Biology] Class-30 | Bio | Circulatory System - https');return false;">[Biology] Class-30 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362799918112/6362799918112.m3u8', '[Biology] Class-31 | Bio | Circulatory System - https');return false;">[Biology] Class-31 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362946587112/6362946587112.m3u8', '[Biology] Class-32 | Bio | Circulatory System - https');return false;">[Biology] Class-32 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6362971379112/6362971379112.m3u8', '[Biology] Class-33 | Bio | Circulatory System - https');return false;">[Biology] Class-33 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363017472112/6363017472112.m3u8', '[Biology] Class-34 | Bio | Circulatory System - https');return false;">[Biology] Class-34 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363063973112/6363063973112.m3u8', '[Biology] Class-35 | Bio | Circulatory System - https');return false;">[Biology] Class-35 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363229235112/6363229235112.m3u8', '[Biology] Class-36 | Bio | Human Disease - https');return false;">[Biology] Class-36 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363273568112/6363273568112.m3u8', '[Biology] Class-37 | Bio | Human Disease - https');return false;">[Biology] Class-37 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363365954112/6363365954112.m3u8', '[Biology] Class-38 | Bio | Human Disease - https');return false;">[Biology] Class-38 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346540465112/6346540465112.m3u8', '[Biology] Class-39 | Bio | Human Disease - https');return false;">[Biology] Class-39 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363539440112/6363539440112.m3u8', '[Biology] Class-40 | Bio | Human Disease - https');return false;">[Biology] Class-40 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346619398112/6346619398112.m3u8', '[Biology] Class-41 | Bio | Human Disease (AIDS) - https');return false;">[Biology] Class-41 | Bio | Human Disease (AIDS) - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363596049112/6363596049112.m3u8', '[Biology] Class-42 | Bio | Human Disease - https');return false;">[Biology] Class-42 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6363678720112/6363678720112.m3u8', '[Biology] Class-43 | Bio | Human Disease - https');return false;">[Biology] Class-43 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364166844112/6364166844112.m3u8', '[Biology] Class-44 | Bio | Endocrine System - https');return false;">[Biology] Class-44 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364277936112/6364277936112.m3u8', '[Biology] Class-45 | Bio | Endocrine System - https');return false;">[Biology] Class-45 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364330820112/6364330820112.m3u8', '[Biology] Class-46 | Bio | Endocrine System - https');return false;">[Biology] Class-46 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364387580112/6364387580112.m3u8', '[Biology] Class-47 | Bio | Endocrine System - https');return false;">[Biology] Class-47 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364596601112/6364596601112.m3u8', '[Biology] Class-48 | Bio | Endocrine System - https');return false;">[Biology] Class-48 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364688856112/6364688856112.m3u8', '[Biology] Class-49 | Bio | Endocrine System - https');return false;">[Biology] Class-49 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354800576112/6354800576112.m3u8', '[Biology] Class-50 | Bio | Human Tissue - https');return false;">[Biology] Class-50 | Bio | Human Tissue - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354860483112/6354860483112.m3u8', '[Biology] Class-51 | Bio | Human Tissue - https');return false;">[Biology] Class-51 | Bio | Human Tissue - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364905998112/6364905998112.m3u8', '[Biology] Class-52 | Bio | Cytology - https');return false;">[Biology] Class-52 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=Omosb9T_7aE', '[Biology] Class-53 | Bio | Cytology - https');return false;">[Biology] Class-53 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6364997623112/6364997623112.m3u8', '[Biology] Class-54 | Bio | Cytology - https');return false;">[Biology] Class-54 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365202100112/6365202100112.m3u8', '[Biology] Class-55 | Bio | Cytology - https');return false;">[Biology] Class-55 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365239337112/6365239337112.m3u8', '[Biology] Class-56 | Bio | Cytology - https');return false;">[Biology] Class-56 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365282367112/6365282367112.m3u8', '[Biology] Class-57 | Bio | Cytology - https');return false;">[Biology] Class-57 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365330782112/6365330782112.m3u8', '[Biology] Class-58 | Bio | Cytology - https');return false;">[Biology] Class-58 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365407971112/6365407971112.m3u8', '[Biology] Class-59 | Bio | Cytology - https');return false;">[Biology] Class-59 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365474117112/6365474117112.m3u8', '[Biology] Class-60 | Bio | Cytology - https');return false;">[Biology] Class-60 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365529563112/6365529563112.m3u8', '[Biology] Class-61 | Bio | Cytology - https');return false;">[Biology] Class-61 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365570645112/6365570645112.m3u8', '[Biology] Class-62 | Bio | Cytology - https');return false;">[Biology] Class-62 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6365747826112/6365747826112.m3u8', '[Biology] Class-63 | Bio | Cytology - https');return false;">[Biology] Class-63 | Bio | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366399647112/6366399647112.m3u8', '[Biology] Class-64 | Bio | Nervous System - https');return false;">[Biology] Class-64 | Bio | Nervous System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366426739112/6366426739112.m3u8', '[Biology] Class-65 | Bio | Nervous System - https');return false;">[Biology] Class-65 | Bio | Nervous System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6348815801112/6348815801112.m3u8', '[Biology] Class-66 | Bio | Nervous System - https');return false;">[Biology] Class-66 | Bio | Nervous System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366474212112/6366474212112.m3u8', '[Biology] Class-67 | Bio | Nervous System - https');return false;">[Biology] Class-67 | Bio | Nervous System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366542063112/6366542063112.m3u8', '[Biology] Class-68 | Bio | Reproductive System - https');return false;">[Biology] Class-68 | Bio | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366729160112/6366729160112.m3u8', '[Biology] Class-69 | Bio | Reproductive System - https');return false;">[Biology] Class-69 | Bio | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366643923112/6366643923112.m3u8', '[Biology] Class-70 | Bio | Reproductive System - https');return false;">[Biology] Class-70 | Bio | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366727513112/6366727513112.m3u8', '[Biology] Class-71 | Bio | Reproductive System - https');return false;">[Biology] Class-71 | Bio | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=Bj_YNiXOac4', '[Biology] Class-72 | Bio | Excretory System - https');return false;">[Biology] Class-72 | Bio | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366846166112/6366846166112.m3u8', '[Biology] Class-73 | Bio | Excretory System - https');return false;">[Biology] Class-73 | Bio | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6366899578112/6366899578112.m3u8', '[Biology] Class-74 | Bio | Excretory System - https');return false;">[Biology] Class-74 | Bio | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6367016406112/6367016406112.m3u8', '[Biology] Class-75| Bio | Excretory System - https');return false;">[Biology] Class-75| Bio | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6349462075112/6349462075112.m3u8', '[Biology] Class-76 | Bio | Human Eye - https');return false;">[Biology] Class-76 | Bio | Human Eye - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6349741954112/6349741954112.m3u8', '[Biology] Class-77 | Bio | Animal Kingdom - https');return false;">[Biology] Class-77 | Bio | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6349802102112/6349802102112.m3u8', '[Biology] Class-78 | Bio | Human Nutrition - https');return false;">[Biology] Class-78 | Bio | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6349932409112/6349932409112.m3u8', '[Biology] Class-79 | Bio | Human Nutrition - https');return false;">[Biology] Class-79 | Bio | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350074263112/6350074263112.m3u8', '[Biology] Class-80 | Bio | Human Nutrition - https');return false;">[Biology] Class-80 | Bio | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350133224112/6350133224112.m3u8', '[Biology] Class-81 | Bio | Human Nutrition - https');return false;">[Biology] Class-81 | Bio | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350194652112/6350194652112.m3u8', '[Biology] Class-82 | Bio | Human Nutrition - https');return false;">[Biology] Class-82 | Bio | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350253987112/6350253987112.m3u8', '[Biology] Class-83 | Bio | Human Nutrition - https');return false;">[Biology] Class-83 | Bio | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350319368112/6350319368112.m3u8', '[Biology] Class-84 | Bio | Human Nutrition - https');return false;">[Biology] Class-84 | Bio | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351034763112/6351034763112.m3u8', '[Biology] Class-85 | Bio | Joints - https');return false;">[Biology] Class-85 | Bio | Joints - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351230768112/6351230768112.m3u8', '[Biology] Class-86 | Bio | Botany - https');return false;">[Biology] Class-86 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351407370112/6351407370112.m3u8', '[Biology] Class-87 | Bio | Botany - https');return false;">[Biology] Class-87 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351409045112/6351409045112.m3u8', '[Biology] Class-88 | Bio | Botany - https');return false;">[Biology] Class-88 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351563999112/6351563999112.m3u8', '[Biology] Class-89 | Bio | Botany - https');return false;">[Biology] Class-89 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351725050112/6351725050112.m3u8', '[Biology] Class-90 | Bio | Botany - https');return false;">[Biology] Class-90 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351797542112/6351797542112.m3u8', '[Biology] Class-91 | Bio | Botany - https');return false;">[Biology] Class-91 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351808874112/6351808874112.m3u8', '[Biology] Class-92 | Bio | Botany - https');return false;">[Biology] Class-92 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6349462075112/6349462075112.m3u8', '[Biology] Class-93 | Bio | Human Eye - https');return false;">[Biology] Class-93 | Bio | Human Eye - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354800576112/6354800576112.m3u8', '[Biology] Class-94 | Bio | Human Tissue - https');return false;">[Biology] Class-94 | Bio | Human Tissue - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354860483112/6354860483112.m3u8', '[Biology] Class-95 | Bio | Human Tissue - https');return false;">[Biology] Class-95 | Bio | Human Tissue - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6341897359112/6341897359112.m3u8', '[Bio (VOD)] Class-01 | introduction - https');return false;">[Bio (VOD)] Class-01 | introduction - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6341975925112/6341975925112.m3u8', '[Bio (VOD)] Class-02 | introduction - https');return false;">[Bio (VOD)] Class-02 | introduction - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6342070775112/6342070775112.m3u8', '[Bio (VOD)] Class-03 | introduction - https');return false;">[Bio (VOD)] Class-03 | introduction - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350129946112/6350129946112.m3u8', '[Bio (VOD)] Class-04 | Introduction - https');return false;">[Bio (VOD)] Class-04 | Introduction - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350261627112/6350261627112.m3u8', '[Bio (VOD)] Class-05 | Cytology - https');return false;">[Bio (VOD)] Class-05 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350324062112/6350324062112.m3u8', '[Bio (VOD)] Class-06 | Cytology - https');return false;">[Bio (VOD)] Class-06 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350514030112/6350514030112.m3u8', '[Bio (VOD)] Class-07 | Cytology - https');return false;">[Bio (VOD)] Class-07 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350563447112/6350563447112.m3u8', '[Bio (VOD)] Class-08 | Cytology - https');return false;">[Bio (VOD)] Class-08 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=tlhJhbh3dSA', '[Bio (VOD)] Class-09 | Cytology - https');return false;">[Bio (VOD)] Class-09 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=akL5QuWavaI', '[Bio (VOD)] Class-10 | Cytology - https');return false;">[Bio (VOD)] Class-10 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6350965527112/6350965527112.m3u8', '[Bio (VOD)] Class-11 | Cytology - https');return false;">[Bio (VOD)] Class-11 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351032308112/6351032308112.m3u8', '[Bio (VOD)] Class-12 | Cytology - https');return false;">[Bio (VOD)] Class-12 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6347817740112/6347817740112.m3u8', '[Bio (VOD)] Class-13 | Cytology - https');return false;">[Bio (VOD)] Class-13 | Cytology - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351150367112/6351150367112.m3u8', '[Bio (VOD)] Class-14 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-14 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351225232112/6351225232112.m3u8', '[Bio (VOD)] Class-15 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-15 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351397992112/6351397992112.m3u8', '[Bio (VOD)] Class-16 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-16 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351456302112/6351456302112.m3u8', '[Bio (VOD)] Class-17 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-17 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=B9ib67y3hAw', '[Bio (VOD)] Class-18 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-18 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351712491112/6351712491112.m3u8', '[Bio (VOD)] Class-19 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-19 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351800174112/6351800174112.m3u8', '[Bio (VOD)] Class-20 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-20 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351963582112/6351963582112.m3u8', '[Bio (VOD)] Class-21 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-21 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6352115253112/6352115253112.m3u8', '[Bio (VOD)] Class-22 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-22 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6352177220112/6352177220112.m3u8', '[Bio (VOD)] Class-23 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-23 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6352229753112/6352229753112.m3u8', '[Bio (VOD)] Class-24 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-24 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6352408609112/6352408609112.m3u8', '[Bio (VOD)] Class-25 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-25 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6357810250112/6357810250112.m3u8', '[Bio (VOD)] Class-26 | Bio | Circulatory System - https');return false;">[Bio (VOD)] Class-26 | Bio | Circulatory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6352581998112/6352581998112.m3u8', '[Bio (VOD)] Class-27 | Bio | Skeletal System - https');return false;">[Bio (VOD)] Class-27 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6352736391112/6352736391112.m3u8', '[Bio (VOD)] Class-28 | Bio | Skeletal System - https');return false;">[Bio (VOD)] Class-28 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6352834495112/6352834495112.m3u8', '[Bio (VOD)] Class-29 | Bio | Skeletal System - https');return false;">[Bio (VOD)] Class-29 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6345043466112/6345043466112.m3u8', '[Bio (VOD)] Class-30 | Bio | Skeletal System - https');return false;">[Bio (VOD)] Class-30 | Bio | Skeletal System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346336108112/6346336108112.m3u8', '[Bio (VOD)] Class-31 | Bio | Human Disease - https');return false;">[Bio (VOD)] Class-31 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346396780112/6346396780112.m3u8', '[Bio (VOD)] Class-32 | Bio | Human Disease - https');return false;">[Bio (VOD)] Class-32 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346540465112/6346540465112.m3u8', '[Bio (VOD)] Class-33 | Bio | Human Disease - https');return false;">[Bio (VOD)] Class-33 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346619398112/6346619398112.m3u8', '[Bio (VOD)] Class-34 | Bio | Human Disease - https');return false;">[Bio (VOD)] Class-34 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346722634112/6346722634112.m3u8', '[Bio (VOD)] Class-35 | Bio | Human Disease - https');return false;">[Bio (VOD)] Class-35 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346784661112/6346784661112.m3u8', '[Bio (VOD)] Class-36 | Bio | Human Disease - https');return false;">[Bio (VOD)] Class-36 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6346785559112/6346785559112.m3u8', '[Bio (VOD)] Class-37 | Bio | Human Disease - https');return false;">[Bio (VOD)] Class-37 | Bio | Human Disease - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354199740112/6354199740112.m3u8', '[Bio (VOD)] Class-38 | Bio | Endocrine System - https');return false;">[Bio (VOD)] Class-38 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354289149112/6354289149112.m3u8', '[Bio (VOD)] Class-39 | Bio | Endocrine System - https');return false;">[Bio (VOD)] Class-39 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354361510112/6354361510112.m3u8', '[Bio (VOD)] Class-40 | Bio | Endocrine System - https');return false;">[Bio (VOD)] Class-40 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354507499112/6354507499112.m3u8', '[Bio (VOD)] Class-41 | Bio | Endocrine System - https');return false;">[Bio (VOD)] Class-41 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354613028112/6354613028112.m3u8', '[Bio (VOD)] Class-42 | Bio | Endocrine System - https');return false;">[Bio (VOD)] Class-42 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354734504112/6354734504112.m3u8', '[Bio (VOD)] Class-43 | Bio | Endocrine System - https');return false;">[Bio (VOD)] Class-43 | Bio | Endocrine System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354800576112/6354800576112.m3u8', '[Bio (VOD)] Class-44 | Bio | Human Tissue - https');return false;">[Bio (VOD)] Class-44 | Bio | Human Tissue - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6354860483112/6354860483112.m3u8', '[Bio (VOD)] Class-45 | Bio | Human Tissue - https');return false;">[Bio (VOD)] Class-45 | Bio | Human Tissue - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6355173055112/6355173055112.m3u8', '[Bio (VOD)] Class-46 | Bio | Digestive System - https');return false;">[Bio (VOD)] Class-46 | Bio | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6355228165112/6355228165112.m3u8', '[Bio (VOD)] Class-47 | Bio | Digestive System - https');return false;">[Bio (VOD)] Class-47 | Bio | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6355289557112/6355289557112.m3u8', '[Bio (VOD)] Class-48 | Bio | Digestive System - https');return false;">[Bio (VOD)] Class-48 | Bio | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6355596720112/6355596720112.m3u8', '[Bio (VOD)] Class-49 | Bio | Digestive System - https');return false;">[Bio (VOD)] Class-49 | Bio | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6348329950112/6348329950112.m3u8', '[Bio (VOD)] Class-50  | Digestive System - https');return false;">[Bio (VOD)] Class-50  | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6355716921112/6355716921112.m3u8', '[Bio (VOD)] Class-51 | Digestive System - https');return false;">[Bio (VOD)] Class-51 | Digestive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351034763112/6351034763112.m3u8', '[Bio (VOD)] Class-52 | Joints - https');return false;">[Bio (VOD)] Class-52 | Joints - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6357810130112/6357810130112.m3u8', '[Bio (VOD)] Class-53 | Nervous System - https');return false;">[Bio (VOD)] Class-53 | Nervous System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6357808151112/6357808151112.m3u8', '[Bio (VOD)] Class-54 | Human Brain - https');return false;">[Bio (VOD)] Class-54 | Human Brain - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6357809839112/6357809839112.m3u8', '[Bio (VOD)] Class-55 | Human Brain - https');return false;">[Bio (VOD)] Class-55 | Human Brain - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6357808768112/6357808768112.m3u8', '[Bio (VOD)] Class-56 | Human Brain - https');return false;">[Bio (VOD)] Class-56 | Human Brain - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6357810843112/6357810843112.m3u8', '[Bio (VOD)] Class-57 | Reproductive System - https');return false;">[Bio (VOD)] Class-57 | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6357808974112/6357808974112.m3u8', '[Bio (VOD)] Class-58 | Reproductive System - https');return false;">[Bio (VOD)] Class-58 | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6358173408112/6358173408112.m3u8', '[Bio (VOD)] Class-58 | Reproductive System - https');return false;">[Bio (VOD)] Class-58 | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6358271125112/6358271125112.m3u8', '[Bio (VOD)] Class-59 | Reproductive System - https');return false;">[Bio (VOD)] Class-59 | Reproductive System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6358408959112/6358408959112.m3u8', '[Bio (VOD)] Class-60 | Human Nutrition - https');return false;">[Bio (VOD)] Class-60 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6358515633112/6358515633112.m3u8', '[Bio (VOD)] Class-61 | Human Nutrition - https');return false;">[Bio (VOD)] Class-61 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6358832627112/6358832627112.m3u8', '[Bio (VOD)] Class-62 | Human Nutrition - https');return false;">[Bio (VOD)] Class-62 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359199211112/6359199211112.m3u8', '[Bio (VOD)] Class-63 | Human Nutrition - https');return false;">[Bio (VOD)] Class-63 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359347212112/6359347212112.m3u8', '[Bio (VOD)] Class-64 | Human Nutrition - https');return false;">[Bio (VOD)] Class-64 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359443464112/6359443464112.m3u8', '[Bio (VOD)] Class-65 | Human Nutrition - https');return false;">[Bio (VOD)] Class-65 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359568947112/6359568947112.m3u8', '[Bio (VOD)] Class-66 | Human Nutrition - https');return false;">[Bio (VOD)] Class-66 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359625267112/6359625267112.m3u8', '[Bio (VOD)] Class-67 | Human Nutrition - https');return false;">[Bio (VOD)] Class-67 | Human Nutrition - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359684863112/6359684863112.m3u8', '[Bio (VOD)] Class-68 | Excretory System - https');return false;">[Bio (VOD)] Class-68 | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359805665112/6359805665112.m3u8', '[Bio (VOD)] Class-69 | Excretory System - https');return false;">[Bio (VOD)] Class-69 | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359929398112/6359929398112.m3u8', '[Bio (VOD)] Class-70 | Excretory System - https');return false;">[Bio (VOD)] Class-70 | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6359976655112/6359976655112.m3u8', '[Bio (VOD)] Class-71 | Excretory System - https');return false;">[Bio (VOD)] Class-71 | Excretory System - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=HAOAXLVE0Mw', '[Bio (VOD)] Class-72 | Respiratory System - https');return false;">[Bio (VOD)] Class-72 | Respiratory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6360149962112/6360149962112.m3u8', '[Bio (VOD)] Class-73 | Respiratory System - https');return false;">[Bio (VOD)] Class-73 | Respiratory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6360366692112/6360366692112.m3u8', '[Bio (VOD)] Class-74 | Respiratory System - https');return false;">[Bio (VOD)] Class-74 | Respiratory System - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6360419051112/6360419051112.m3u8', '[Bio (VOD)] Class-75 | Respiratory System - https');return false;">[Bio (VOD)] Class-75 | Respiratory System - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=fkzuutt0kiA', '[Bio (VOD)] Class-76 | Animal Kingdom - https');return false;">[Bio (VOD)] Class-76 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361447712112/6361447712112.m3u8', '[Bio (VOD)] Class-77 | Animal Kingdom - https');return false;">[Bio (VOD)] Class-77 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=_-4d1-0MDZg', '[Bio (VOD)] Class-78 | Animal Kingdom - https');return false;">[Bio (VOD)] Class-78 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=89yWeuircG0', '[Bio (VOD)] Class-79 | Animal Kingdom - https');return false;">[Bio (VOD)] Class-79 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361659058112/6361659058112.m3u8', '[Bio (VOD)] Class-80 | Animal Kingdom - https');return false;">[Bio (VOD)] Class-80 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6361744279112/6361744279112.m3u8', '[Bio (VOD)] Class-81 | Animal Kingdom - https');return false;">[Bio (VOD)] Class-81 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//www.youtube.com/watch?v=0Hp9XUoZuP8', '[Bio (VOD)] Class-82 | Animal Kingdom - https');return false;">[Bio (VOD)] Class-82 | Animal Kingdom - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351230768112/6351230768112.m3u8', '[Bio (VOD)] Class-84 | Bio | Botany - https');return false;">[Bio (VOD)] Class-84 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351407370112/6351407370112.m3u8', '[Bio (VOD)] Class-85 | Bio | Botany - https');return false;">[Bio (VOD)] Class-85 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351409045112/6351409045112.m3u8', '[Bio (VOD)] Class-86 | Bio | Botany - https');return false;">[Bio (VOD)] Class-86 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351563999112/6351563999112.m3u8', '[Bio (VOD)] Class-87 | Bio | Botany - https');return false;">[Bio (VOD)] Class-87 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351725050112/6351725050112.m3u8', '[Bio (VOD)] Class-88 | Bio | Botany - https');return false;">[Bio (VOD)] Class-88 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351797542112/6351797542112.m3u8', '[Bio (VOD)] Class-89 | Bio | Botany - https');return false;">[Bio (VOD)] Class-89 | Bio | Botany - https</a><a href="#" class="list-item" onclick="playVideo('//d14v4v80cpjht7.cloudfront.net/file_library/videos/migration/brightcove/6351808874112/6351808874112.m3u8', '[Bio (VOD)] Class-90 | Bio | Botany - https');return false;">[Bio (VOD)] Class-90 | Bio | Botany - https</a>
+            </div>
+        </div>
+        <div id="pdfs-tab" class="tab-content">
+            <div class="list-box">
+                <a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/674d622d0a715_673afdb1eca12CompleteBiologyNotesHindiMedium.pdf', '[Complete Biology Notes (Hindi Medium)] - https');return false;">[Complete Biology Notes (Hindi Medium)] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66ec263485f58_Complete_Biology_Notes_English_Medium_Part2.pdf', '[Complete Biology Notes (English Medium) Part-2] - https');return false;">[Complete Biology Notes (English Medium) Part-2] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66ec24f8dee3e_Complete_Biology_Notes_English_Medium_Part1.pdf', '[Complete Biology Notes (English Medium) Part-1] - https');return false;">[Complete Biology Notes (English Medium) Part-1] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6641aa4ae7786_Respiratory system_compressed.pdf', '[Respiratory System] - https');return false;">[Respiratory System] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6634844628f86_animal tissue_compressed.pdf', '[Animal Tissue] - https');return false;">[Animal Tissue] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/662f2d9a87543_Botany done.pdf', '[Botany] - https');return false;">[Botany] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/662f2a5e05c18_Plant reproduction.pdf', '[Plant Reproduction] - https');return false;">[Plant Reproduction] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6627548885354_Plant nutrition_compressed.pdf', '[Plant Nutrition] - https');return false;">[Plant Nutrition] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/662754379f9d6_plant hormones _compressed.pdf', '[Plant Hormones] - https');return false;">[Plant Hormones] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66275408a01b1_Plant tissue_compressed.pdf', '[Plant Tissue] - https');return false;">[Plant Tissue] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/6620c81941a74_joints.pdf', '[Joints] - https');return false;">[Joints] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/661fa377065ea_Excretory System _compressed.pdf', '[Excretory System] - https');return false;">[Excretory System] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/661f667239b7c_Human Nutrition DONE.pdf', '[Human Nutrition] - https');return false;">[Human Nutrition] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66193582750e0_VITA1211.pdf', '[Vitamin and Minerals] - https');return false;">[Vitamin and Minerals] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/66150e8c5c9fc_human eye.pdf', '[Human Eye] - https');return false;">[Human Eye] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/660fe79df17f1_Reproductive system (DONE).pdf', '[Reproductive System] - https');return false;">[Reproductive System] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/660502b075dc6_ANIMAL KINGDOM (DONE).pdf', '[Animal Kingdom] - https');return false;">[Animal Kingdom] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65f91fa1eef14_Nervous System (DONE).pdf', '[Nervous System] - https');return false;">[Nervous System] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65df6ce97730e_Cytology DONE.pdf', '[Cytology] - https');return false;">[Cytology] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65d5ed43374f6_Human disease_ DONE+.pdf', '[Human Disease] - https');return false;">[Human Disease] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65b7b52471473_Skeletal system.pdf', '[Skeletal System] - https');return false;">[Skeletal System] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65a0d90a1f95a_BIO.pdf', '[Endocrine System] - https');return false;">[Endocrine System] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/65955345a1a55_Heart+.pdf', '[Heart] - https');return false;">[Heart] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/658c180d359fd_BLOOD (1).pdf', '[Blood] - https');return false;">[Blood] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657a86e6df35a_Digestive System _compressed-7-12.pdf', '[Digestive System Part -2] - https');return false;">[Digestive System Part -2] - https</a><a href="#" class="list-item" onclick="openPDF('//cwmediabkt99.crwilladmin.com/92013a99927c4842b0a70fbd6f064a95:crwilladmin/class-attachment/657a86cba6d69_Digestive System _compressed-1-6.pdf', '[Digestive System Part -1] - https');return false;">[Digestive System Part -1] - https</a>
+            </div>
+        </div>
+        <div id="others-tab" class="tab-content">
+            <div class="list-box">
+                <div class="no-items">No others found</div>
+            </div>
+        </div>
+    </div>
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+    <script>
+        // Theme toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const themeBtn = document.querySelector('.theme-toggle');
+            themeBtn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.theme-toggle').textContent = '☀️';
+        }
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabName + '-tab').classList.add('active');
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('.tab-btn[onclick="showTab(\'' + tabName + '\')"]').classList.add('active');
+        }
+        function filterItems() {
+            const searchTerm = document.querySelector('.search-bar').value.toLowerCase();
+            const activeTab = document.querySelector('.tab-content.active');
+            activeTab.querySelectorAll('.list-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // VideoJS setup
+        var player = videojs('main-video-player', {
+            controls: true,
+            autoplay: false,
+            preload: 'auto',
+            fluid: true,
+            responsive: true,
+            playbackRates: [0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+        });
+        player.on('loadedmetadata', function() {
+            updateDuration();
+            document.getElementById('video-duration').style.display = 'block';
+            updateQualityOptions();
+        });
+        player.on('timeupdate', updateDuration);
+
+        // Video duration
+        function updateDuration() {
+            var current = player.currentTime();
+            var total = player.duration();
+            document.getElementById('video-duration').innerText =
+                formatTime(current) + " / " + formatTime(total);
+        }
+        function formatTime(s) {
+            if (isNaN(s)) return "00:00";
+            var m = Math.floor(s / 60);
+            var sec = Math.floor(s % 60);
+            return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+        }
+
+        // Double tap seeking & keyboard shortcuts
+        let lastTap = 0;
+        player.el().addEventListener('touchstart', function(event) {
+            const currentTime = new Date().getTime();
+            const tapLength = currentTime - lastTap;
+            if (tapLength < 300 && tapLength > 0) {
+                const rect = player.el().getBoundingClientRect();
+                const x = event.touches[0].clientX - rect.left;
+                if (x < rect.width / 2) {
+                    player.currentTime(Math.max(0, player.currentTime() - 10));
+                } else {
+                    player.currentTime(Math.min(player.duration(), player.currentTime() + 10));
+                }
+            }
+            lastTap = currentTime;
+        });
+        document.addEventListener('keydown', function(event) {
+            if (document.getElementById('main-video-player').style.display !== 'none') {
+                if (event.key === 'ArrowLeft') {
+                    player.currentTime(Math.max(0, player.currentTime() - 10));
+                } else if (event.key === 'ArrowRight') {
+                    player.currentTime(Math.min(player.duration(), player.currentTime() + 10));
+                }
+            }
+        });
+
+        // Quality & speed controls
+        document.getElementById('video-speed').addEventListener('change', function() {
+            player.playbackRate(Number(this.value));
+        });
+        function updateQualityOptions() {
+            var qualitySelect = document.getElementById('video-quality');
+            if (!player.qualityLevels) {
+                qualitySelect.style.display = 'none';
+                return;
+            }
+            var levels = player.qualityLevels();
+            if (!levels || levels.length === 0) {
+                qualitySelect.style.display = 'none';
+                return;
+            }
+            qualitySelect.innerHTML = '<option value="">Auto</option>';
+            let uniqueRes = [];
+            for (let i=levels.length-1;i>=0;i--) {
+                let l = levels[i];
+                if (!uniqueRes.includes(l.height)) {
+                    uniqueRes.push(l.height);
+                    qualitySelect.innerHTML += `<option value="${l.height}">${l.height}p</option>`;
+                }
+            }
+            qualitySelect.style.display = '';
+        }
+        document.getElementById('video-quality').addEventListener('change', function() {
+            var selected = this.value;
+            var levels = player.qualityLevels();
+            for (let i=0; i<levels.length; i++) {
+                if (selected === "" || !selected) {
+                    levels[i].enabled = true;
+                } else {
+                    levels[i].enabled = (levels[i].height == selected);
+                }
+            }
+        });
+        player.ready(function() {
+            if (player.qualityLevels) {
+                player.qualityLevels().on('addqualitylevel', updateQualityOptions);
+            }
+        });
+
+        // YouTube video ID extraction
+        function getYouTubeVideoId(url) {
+            url = url.replace('youtu.be/', 'youtube.com/watch?v=');
+            var regExp = /[?&]v=([^&#]*)/;
+            var match = url.match(regExp);
+            if (!match) {
+                var embedExp = /youtube.com\/embed\/([^?&]+)/;
+                match = url.match(embedExp);
+            }
+            return match && match[1] ? match[1] : null;
+        }
+
+        // Play video function
+        function playVideo(url, title) {
+            document.getElementById('video-title').textContent = title;
+            document.getElementById('video-duration').innerText = "00:00 / 00:00";
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                var videoId = getYouTubeVideoId(url);
+                if (videoId) {
+                    document.getElementById('main-video-player').style.display = 'none';
+                    document.getElementById('video-duration').style.display = 'none';
+                    document.getElementById('video-quality').style.display = 'none';
+                    document.getElementById('youtube-player').style.display = 'block';
+                    document.getElementById('youtube-iframe').src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&rel=0&modestbranding=1&vq=hd1080";
+                    return;
+                }
+            }
+            document.getElementById('youtube-player').style.display = 'none';
+            document.getElementById('main-video-player').style.display = 'block';
+            document.getElementById('video-duration').style.display = 'block';
+            document.getElementById('video-quality').style.display = '';
+            var ext = url.split('?')[0].split('.').pop().toLowerCase();
+            if (ext == 'm3u8') {
+                player.src({src: url, type: 'application/x-mpegURL'});
+            } else if (ext == 'mp4') {
+                player.src({src: url, type: 'video/mp4'});
+            } else {
+                player.src({src: url, type: 'video/mp4'});
+            }
+            player.play().catch(function(err){
+                console.log('Play error:', err);
+                alert('Error playing video. Please try another video.');
+            });
+        }
+
+        // PDF Modal functions
+        function openPDF(url, title) {
+            document.getElementById('pdf-frame').src = url;
+            document.getElementById('download-pdf-btn').href = url;
+            document.getElementById('pdf-modal-title').innerText = title;
+            document.getElementById('pdf-modal').style.display = 'flex';
+        }
+        function closePDF() {
+            document.getElementById('pdf-modal').style.display = 'none';
+            document.getElementById('pdf-frame').src = '';
+        }
+
+        // Auto play first video
+        window.onload = function() {
+            var firstVideo = document.querySelector('#videos-tab .list-item');
+            if(firstVideo) {
+                setTimeout(function() {
+                    firstVideo.click();
+                }, 1000);
+            }
+        };
+    </script>
+</body>
+</html>
